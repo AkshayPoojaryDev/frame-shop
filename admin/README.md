@@ -1,0 +1,1 @@
+Admin app placeholder. Implement admin UI using the same patterns as web app and protect endpoints with Firebase Auth + custom claims.
