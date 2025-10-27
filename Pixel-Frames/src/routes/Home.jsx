@@ -6,9 +6,9 @@ import AnimatedHero from "../components/AnimatedHero";
 
 export default function Home() {
   const frames = [
-    { id: "f1", title: "Classic Wood", price: 20, preview: "/assets/frame-wood.png" },
-    { id: "f2", title: "Sleek Metal", price: 25, preview: "/assets/frame-metal.png" },
-    { id: "f3", title: "Modern Black", price: 22, preview: "/assets/frame-wood.png" },
+    { id: "f1", title: "Classic Wood", price: 20, preview: "/assets/Frame1.jpg" },
+    { id: "f2", title: "Sleek Metal", price: 25, preview: "/assets/Frame2.webp" },
+    { id: "f3", title: "Modern Black", price: 22, preview: "/assets/Frame3.webp" },
   ];
 
   return (
