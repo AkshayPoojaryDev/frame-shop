@@ -1,24 +1,33 @@
-import React from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 
-export default function Navbar(){
-  const nav = useNavigate()
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
 
   return (
-    <header className="bg-white shadow">
-      <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <button onClick={()=>nav('/')} className="text-xl font-bold">FrameShop</button>
-          <nav className="hidden md:flex gap-3 text-sm text-gray-700">
-            <Link to="/frames" className="hover:underline">Frames</Link>
-            <Link to="/profile" className="hover:underline">Profile</Link>
-          </nav>
-        </div>
+    <header className="bg-white shadow fixed top-0 w-full z-50">
+      <div className="max-w-6xl mx-auto flex justify-between items-center px-4 py-3">
+        <Link to="/" className="text-xl font-bold text-indigo-600">PixelFrames</Link>
 
-        <div className="flex items-center gap-3">
-          <Link to="/cart" className="text-sm px-3 py-2 border rounded">Cart</Link>
-        </div>
+        <nav className="hidden md:flex gap-6 text-sm text-gray-700 font-medium">
+          <Link to="/frames" className="hover:text-indigo-600">Frames</Link>
+          <Link to="/profile" className="hover:text-indigo-600">Profile</Link>
+          <Link to="/cart" className="hover:text-indigo-600">Cart</Link>
+        </nav>
+
+        <button onClick={() => setOpen(!open)} className="md:hidden">
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
       </div>
+
+      {open && (
+        <div className="md:hidden bg-white shadow-md px-4 pb-4">
+          <Link to="/frames" className="block py-2" onClick={() => setOpen(false)}>Frames</Link>
+          <Link to="/profile" className="block py-2" onClick={() => setOpen(false)}>Profile</Link>
+          <Link to="/cart" className="block py-2" onClick={() => setOpen(false)}>Cart</Link>
+        </div>
+      )}
     </header>
-  )
+  );
 }
