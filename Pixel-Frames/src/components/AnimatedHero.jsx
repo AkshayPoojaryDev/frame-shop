@@ -26,7 +26,7 @@ export default function AnimatedHero() {
   }
 
   return (
-    <section className="relative flex flex-col md:flex-row items-center justify-center md:justify-between min-h-[90vh] px-6 md:px-12 bg-gradient-to-b md:bg-gradient-to-r from-indigo-700 via-purple-600 to-pink-500 text-white overflow-hidden">
+    <section className="relative flex flex-col md:flex-row items-center justify-center md:justify-between min-h-[90vh] px-6 md:px-12 bg-linear-to-b md:bg-linear-to-r from-indigo-700 via-purple-600 to-pink-500 text-white overflow-hidden">
       {/* background motion glows */}
       <motion.div
         className="absolute -top-32 left-1/2 -translate-x-1/2 w-72 h-72 md:w-96 md:h-96 bg-white/10 rounded-full blur-3xl"
@@ -34,7 +34,7 @@ export default function AnimatedHero() {
         transition={{ duration: 6, repeat: Infinity }}
       />
       <motion.div
-        className="absolute bottom-[-8rem] right-[-6rem] w-80 h-80 md:w-[28rem] md:h-[28rem] bg-pink-400/20 rounded-full blur-3xl"
+        className="absolute -bottom-32 -right-24 w-80 h-80 md:w-md md:h-112 bg-pink-400/20 rounded-full blur-3xl"
         animate={{ scale: [1.1, 0.9, 1.1], opacity: [0.5, 0.8, 0.5] }}
         transition={{ duration: 8, repeat: Infinity }}
       />

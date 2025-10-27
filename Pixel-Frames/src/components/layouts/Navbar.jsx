@@ -26,7 +26,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           to="/"
-          className="text-2xl font-extrabold bg-gradient-to-r from-indigo-600 to-pink-500 bg-clip-text text-transparent select-none"
+          className="text-2xl font-extrabold bg-linear-to-r from-indigo-600 to-pink-500 bg-clip-text text-transparent select-none"
         >
           PixelFrames
         </Link>
