@@ -10,7 +10,7 @@ jobs:
         with:
           node-version: 18
       - name: Install and build web
-        working-directory: web
+        working-directory: Pixel-Frames
         run: |
           npm ci
           npm run build
