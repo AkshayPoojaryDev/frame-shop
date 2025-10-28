@@ -60,7 +60,7 @@ export default function ProductPage(){
 
             <div className="mt-4">
               <label className="block text-sm">Quantity</label>
-              <QuantityStepper value={quantity} onChange={setQuantity}/>
+              <QuantityStepper value={quantity} onChange={setQuantity}/>                                   
             </div>
 
             <div className="mt-6 flex gap-3">
