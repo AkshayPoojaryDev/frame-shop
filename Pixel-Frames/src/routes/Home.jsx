@@ -19,7 +19,7 @@ export default function Home() {
         <h2 className="text-3xl font-semibold text-center mb-10">Popular Frames</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {frames.map((f) => (
-            <FrameCard key={f.id} frame={f} />
+            <FrameCard key={f.id} frame={f} /> 
           ))}
         </div>
       </section>
