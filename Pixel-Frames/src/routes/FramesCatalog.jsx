@@ -8,9 +8,9 @@ export default function FramesCatalog(){
   useEffect(()=>{
     // Replace with real API call
     setFrames([
-      { id: 'f1', title: 'Classic Wood', price: 20, preview: '/assets/frame-wood.png', materials: ['wood','black'], sizes: ['A4','A3','8x10'] },
-      { id: 'f2', title: 'Sleek Metal', price: 25, preview: '/assets/frame-metal.png', materials: ['metal','silver'], sizes: ['A4','A3','8x10'] },
-      { id: 'f3', title: 'Modern Slim', price: 22, preview: '/assets/frame-wood.png', materials: ['wood','white'], sizes: ['A4','8x10'] },
+      { id: 'f1', title: 'Classic Wood', price: 20, preview: '/assets/Frame1.jpg', materials: ['wood','black'], sizes: ['A4','A3','8x10'] },
+      { id: 'f2', title: 'Sleek Metal', price: 25, preview: '/assets/Frame2.webp', materials: ['metal','silver'], sizes: ['A4','A3','8x10'] },
+      { id: 'f3', title: 'Modern Slim', price: 22, preview: '/assets/Frame3.webp', materials: ['wood','white'], sizes: ['A4','8x10'] },
     ])
   },[])
 

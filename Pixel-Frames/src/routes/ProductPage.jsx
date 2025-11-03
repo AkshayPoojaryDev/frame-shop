@@ -1,77 +1,88 @@
-// Already present in scaffold but full version here with SizeSelector and FrameOptionsModal wired.
-import React, { useState } from 'react'
-import LivePreviewCanvas from '../components/LivePreviewCanvas'
-import ImageUploader from '../components/ImageUploader'
-import QuantityStepper from '../components/QuantityStepper'
-import { useCart } from '../stores/cart'
-import { useNavigate, useParams } from 'react-router-dom'
-import SizeSelector from '../components/SizeSelector'
-import FrameOptionsModal from '../components/FrameOptionsModal'
-import Layout from '../components/layouts/Layout'
+import React, { useState } from "react";
+import Layout from "../components/layouts/Layout";
+import FrameOptionsModal from "../components/FrameOptionsModal";
+import SizeSelector from "../components/SizeSelector";
+import ImageUploader from "../components/ImageUploader";
+import LivePreviewCanvas from "../components/LivePreviewCanvas";
+import QuantityStepper from "../components/QuantityStepper";
 
-export default function ProductPage(){
-  const { id } = useParams()
-  const [material,setMaterial] = useState('wood')
-  const [size,setSize] = useState('A4')
-  const [imageUrl,setImageUrl] = useState(null)
-  const [quantity,setQuantity] = useState(1)
-  const [showOptions,setShowOptions] = useState(false)
-  const { addItem } = useCart()
-  const nav = useNavigate()
+export default function ProductPage() {
+  const [frameType, setFrameType] = useState("Wood");
+  const [size, setSize] = useState("A4");
+  const [imageUrl, setImageUrl] = useState(null);
+  const [quantity, setQuantity] = useState(1);
+  const [showOptions, setShowOptions] = useState(false);
 
-  // demo product data; replace with API fetch by id
-  const product = { id: id || 'f1', title: 'Classic Wood', basePrice: 25 }
+  const frameData = {
+    title: "Custom Frame",
+    basePrice: 20,
+    materials: ["Wood", "Metal", "Black", "White"],
+    sizes: ["A4", "A3", "A2"],
+  };
 
-  function handleAdd(){
-    addItem({
-      id: `cart-${Date.now()}`,
-      productId: product.id,
-      title: product.title,
-      material, size, imageUrl, quantity, price: product.basePrice
-    })
-    nav('/cart')
-  }
+  const handleAddToCart = () => {
+    if (!imageUrl) {
+      alert("Please upload an image before adding to cart.");
+      return;
+    }
+    const total = frameData.basePrice * quantity;
+    alert(`Added to cart!\nType: ${frameType}\nSize: ${size}\nQty: ${quantity}\nTotal: $${total}`);
+  };
 
   return (
     <Layout>
-      <div className="max-w-5xl mx-auto p-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="max-w-6xl mx-auto px-4 py-10 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+        {/* LEFT: Preview */}
+        <div className="flex flex-col items-center justify-center">
+          <LivePreviewCanvas frameType={frameType} imageUrl={imageUrl} />
+          <p className="text-gray-500 text-sm mt-3">Live preview of your uploaded image</p>
+        </div>
+
+        {/* RIGHT: Controls */}
+        <div className="space-y-6">
+          <h1 className="text-3xl font-bold">{frameData.title}</h1>
+
+          {/* Frame Type */}
+          <button
+            onClick={() => setShowOptions(true)}
+            className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+          >
+            Choose Frame Type ({frameType})
+          </button>
+
+          {/* Size Selector */}
+          <SizeSelector sizes={frameData.sizes} selected={size} onSelect={setSize} />
+
+          {/* Image Upload */}
+          <ImageUploader setImageUrl={setImageUrl} />
+
+          {/* Quantity */}
           <div>
-            <LivePreviewCanvas frameMaterial={material} size={size} imageUrl={imageUrl}/>
-            <ImageUploader onUpload={(url)=>setImageUrl(url)}/>
+            <h3 className="text-sm font-semibold mb-1">Quantity</h3>
+            <QuantityStepper quantity={quantity} setQuantity={setQuantity} />
           </div>
 
-          <div>
-            <h2 className="text-2xl font-semibold">{product.title}</h2>
-
-            <div className="mt-4">
-              <label className="block text-sm">Material</label>
-              <div className="flex gap-2 mt-2">
-                <button onClick={()=>setMaterial('wood')} className={`px-3 py-2 rounded border ${material==='wood'?'ring-2 ring-indigo-500':''}`}>Wood</button>
-                <button onClick={()=>setMaterial('metal')} className={`px-3 py-2 rounded border ${material==='metal'?'ring-2 ring-indigo-500':''}`}>Metal</button>
-                <button onClick={()=>setShowOptions(true)} className="px-3 py-2 rounded border">More options</button>
-              </div>
-            </div>
-
-            <div className="mt-4">
-              <label className="block text-sm">Size</label>
-              <SizeSelector value={size} onChange={setSize}/>
-            </div>
-
-            <div className="mt-4">
-              <label className="block text-sm">Quantity</label>
-              <QuantityStepper value={quantity} onChange={setQuantity}/>                                   
-            </div>
-
-            <div className="mt-6 flex gap-3">
-              <button className="bg-indigo-600 text-white px-4 py-2 rounded" onClick={handleAdd}>Add to cart</button>
-              <button className="border px-4 py-2 rounded" onClick={()=>nav('/cart')}>Go to cart</button>
-            </div>
-          </div>
+          {/* Add to cart */}
+          <button
+            onClick={handleAddToCart}
+            className="w-full py-3 bg-gradient-to-r from-indigo-600 to-pink-500 text-white font-semibold rounded-md shadow-md hover:opacity-90 transition"
+          >
+            Add to Cart
+          </button>
         </div>
       </div>
 
-      <FrameOptionsModal open={showOptions} onClose={()=>setShowOptions(false)} onSelect={(opt)=>{ setMaterial(opt); setShowOptions(false) }}/>
+      {showOptions && (
+        <FrameOptionsModal
+          options={frameData.materials}
+          selected={frameType}
+          onSelect={(val) => {
+            setFrameType(val);
+            setShowOptions(false);
+          }}
+          onClose={() => setShowOptions(false)}
+        />
+      )}
     </Layout>
-  )
+  );
 }
