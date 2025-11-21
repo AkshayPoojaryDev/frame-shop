@@ -1,30 +1,21 @@
 import React, { useEffect, useState } from 'react'
 import Layout from '../components/layouts/Layout'
-import { getAuth, signOut, onAuthStateChanged, signInWithPopup, GoogleAuthProvider } from 'firebase/auth'
-import { initializeApp } from 'firebase/app'
+import { signOut, onAuthStateChanged, signInWithPopup, GoogleAuthProvider } from 'firebase/auth'
+import { auth } from '../firebase'
 
-const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID
-}
-
-initializeApp(firebaseConfig)
-
-export default function Profile(){
+export default function Profile() {
   const [user, setUser] = useState(null)
-  const auth = getAuth()
 
-  useEffect(()=>{
+  useEffect(() => {
     return onAuthStateChanged(auth, u => setUser(u))
-  },[])
+  }, [])
 
-  async function handleSignIn(){
+  async function handleSignIn() {
     const provider = new GoogleAuthProvider()
-    try { await signInWithPopup(auth, provider) } catch(e){ console.error(e) }
+    try { await signInWithPopup(auth, provider) } catch (e) { console.error(e) }
   }
 
-  async function handleSignOut(){
+  async function handleSignOut() {
     await signOut(auth)
   }
 
@@ -36,7 +27,7 @@ export default function Profile(){
         {user ? (
           <div className="mt-4">
             <div className="flex items-center gap-4">
-              <img src={user.photoURL} alt="" className="w-12 h-12 rounded-full"/>
+              <img src={user.photoURL} alt="" className="w-12 h-12 rounded-full" />
               <div>
                 <div className="font-semibold">{user.displayName}</div>
                 <div className="text-sm text-gray-600">{user.email}</div>

@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if user is accessing their own data
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    // Users collection: Users can read/write only their own profile
+    match /users/{userId} {
+      allow read, write: if isAuthenticated() && isOwner(userId);
+    }
+
+    // Products collection: Public read, Admin write (mocked admin check)
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if false; // Lock writes for now
+    }
+
+    // Orders collection: Users can create orders, read their own
+    match /orders/{orderId} {
+      allow create: if isAuthenticated();
+      allow read: if isAuthenticated() && isOwner(resource.data.userId);
+    }
+  }
+}

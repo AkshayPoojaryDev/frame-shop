@@ -1,14 +1,44 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
+import { ShoppingBag, Eye } from 'lucide-react'
 
-export default function FrameCard({frame}){
+export default function FrameCard({ frame }) {
   const nav = useNavigate()
+
   return (
-    <div className="bg-white rounded-lg shadow p-4 flex flex-col">
-      <img src={frame.preview} alt="" className="w-full h-48 object-cover rounded"/>
-      <h3 className="mt-3 font-semibold">{frame.title}</h3>
-      <p className="mt-1 text-gray-600">${frame.price}</p>
-      <button onClick={()=>nav('/product/'+frame.id)} className="bg-indigo-600 text-white px-4 py-2 rounded mt-4">Customize</button>
+    <div className="card-soft group overflow-hidden relative">
+      {/* Image Container */}
+      <div className="relative h-80 overflow-hidden bg-gray-100">
+        <img
+          src={frame.preview}
+          alt={frame.title}
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+        />
+
+        {/* Quick Actions Overlay */}
+        <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+          <button
+            onClick={() => nav(`/product/${frame.id}`)}
+            className="bg-white text-gray-900 p-3 rounded-full shadow-lg hover:scale-110 transition-transform"
+            title="Quick View"
+          >
+            <Eye size={20} />
+          </button>
+          <button
+            className="bg-gray-900 text-white p-3 rounded-full shadow-lg hover:scale-110 transition-transform"
+            title="Add to Cart"
+          >
+            <ShoppingBag size={20} />
+          </button>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="p-6 text-center">
+        <h3 className="text-lg font-serif font-medium text-gray-900 mb-1">{frame.title}</h3>
+        <p className="text-gray-500 text-sm mb-3">{frame.category || 'Custom Frame'}</p>
+        <div className="text-indigo-600 font-semibold">${frame.price}</div>
+      </div>
     </div>
   )
 }

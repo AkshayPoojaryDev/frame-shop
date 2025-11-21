@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 
+
 export default function FrameOptionsModal({ options, selected, onSelect, onClose }) {
   return (
     <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
@@ -15,9 +16,8 @@ export default function FrameOptionsModal({ options, selected, onSelect, onClose
             <button
               key={opt}
               onClick={() => onSelect(opt)}
-              className={`w-full py-2 rounded-md border text-gray-700 hover:bg-indigo-50 ${
-                selected === opt ? "border-indigo-600 bg-indigo-100" : "border-gray-200"
-              }`}
+              className={`w-full py-2 rounded-md border text-gray-700 hover:bg-indigo-50 ${selected === opt ? "border-indigo-600 bg-indigo-100" : "border-gray-200"
+                }`}
             >
               {opt}
             </button>

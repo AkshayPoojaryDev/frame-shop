@@ -8,6 +8,7 @@ import Checkout from './routes/Checkout'
 import OrderConfirmation from './routes/OrderConfirmation'
 import Profile from './routes/Profile'
 import { CartProvider } from './stores/cart'
+import ProtectedRoute from './components/ProtectedRoute'
 
 function App() {
   return (
@@ -18,8 +19,16 @@ function App() {
           <Route path="/frames" element={<FramesCatalog />} />
           <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/cart" element={<Cart />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/order-confirmation" element={<OrderConfirmation />} />
+          <Route path="/checkout" element={
+            <ProtectedRoute>
+              <Checkout />
+            </ProtectedRoute>
+          } />
+          <Route path="/order-confirmation" element={
+            <ProtectedRoute>
+              <OrderConfirmation />
+            </ProtectedRoute>
+          } />
           <Route path="/profile" element={<Profile />} />
         </Routes>
       </BrowserRouter>

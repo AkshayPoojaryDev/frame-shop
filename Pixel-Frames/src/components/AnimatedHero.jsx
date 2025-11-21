@@ -26,17 +26,17 @@ export default function AnimatedHero() {
   }
 
   return (
-    <section className="relative flex flex-col md:flex-row items-center justify-center md:justify-between min-h-[90vh] px-6 md:px-12 bg-linear-to-b md:bg-linear-to-r from-indigo-700 via-purple-600 to-pink-500 text-white overflow-hidden">
-      {/* background motion glows */}
+    <section className="relative flex flex-col md:flex-row items-center justify-center md:justify-between min-h-[90vh] px-6 md:px-12 bg-gray-50 text-gray-900 overflow-hidden">
+      {/* background subtle blobs */}
       <motion.div
-        className="absolute -top-32 left-1/2 -translate-x-1/2 w-72 h-72 md:w-96 md:h-96 bg-white/10 rounded-full blur-3xl"
-        animate={{ scale: [1, 1.15, 1], opacity: [0.6, 0.9, 0.6] }}
-        transition={{ duration: 6, repeat: Infinity }}
+        className="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-indigo-100/50 rounded-full blur-3xl"
+        animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
+        transition={{ duration: 8, repeat: Infinity }}
       />
       <motion.div
-        className="absolute -bottom-32 -right-24 w-80 h-80 md:w-md md:h-112 bg-pink-400/20 rounded-full blur-3xl"
-        animate={{ scale: [1.1, 0.9, 1.1], opacity: [0.5, 0.8, 0.5] }}
-        transition={{ duration: 8, repeat: Infinity }}
+        className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-pink-100/30 rounded-full blur-3xl"
+        animate={{ scale: [1.1, 0.9, 1.1], opacity: [0.3, 0.6, 0.3] }}
+        transition={{ duration: 10, repeat: Infinity }}
       />
 
       {/* TEXT SIDE */}
@@ -45,35 +45,36 @@ export default function AnimatedHero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight"
+          className="text-5xl sm:text-6xl lg:text-7xl font-serif font-bold leading-tight text-gray-900"
         >
-          Frame Your <span className="text-yellow-300">Memories</span>
-          <br className="hidden sm:block" /> With Style
+          Frame Your <br className="hidden sm:block" /> <span className="text-indigo-600 italic">Memories.</span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="mt-4 text-gray-200 text-base sm:text-lg max-w-md"
+          className="mt-6 text-gray-600 text-lg max-w-md leading-relaxed"
         >
-          Upload your photo, preview it live, and get a handcrafted frame delivered fast.
+          Premium custom framing, handcrafted to preserve your most cherished moments. Upload, preview, and order in minutes.
         </motion.p>
 
-        <div className="mt-8 flex gap-4 flex-wrap justify-center md:justify-start">
+        <div className="mt-10 flex gap-4">
           <motion.button
+            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => nav("/frames")}
-            className="bg-white text-indigo-700 font-semibold px-6 py-3 rounded-full shadow-md text-sm sm:text-base active:opacity-90"
+            className="btn-pill bg-gray-900 text-white shadow-lg hover:bg-black hover:shadow-xl"
           >
             Start Framing
           </motion.button>
           <motion.button
+            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => nav("/profile")}
-            className="border border-white/80 text-white font-medium px-6 py-3 rounded-full text-sm sm:text-base active:opacity-90"
+            onClick={() => nav("/frames")}
+            className="btn-pill bg-white text-gray-900 border border-gray-200 shadow-sm hover:border-gray-400"
           >
-            Sign In
+            Explore Collection
           </motion.button>
         </div>
       </div>
@@ -83,10 +84,10 @@ export default function AnimatedHero() {
         initial={{ opacity: 0, x: 50 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.8 }}
-        className="relative w-full md:w-1/2 flex justify-center md:justify-end mt-10 md:mt-0"
+        className="relative w-full md:w-1/2 flex justify-center md:justify-end mt-16 md:mt-0"
       >
         <motion.div
-          className="relative w-56 h-72 sm:w-64 sm:h-80 md:w-80 md:h-[420px] cursor-pointer perspective-1000"
+          className="relative w-64 h-80 md:w-96 md:h-[500px] cursor-pointer perspective-1000"
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => {
             setHovered(false);
@@ -99,7 +100,7 @@ export default function AnimatedHero() {
             {
               src: "/assets/Frame1.jpg",
               base: { rotate: 2, x: 0, y: 0, z: 0 },
-              hover: { x: -150, y: -30, z: 60, rotate: -10 },
+              hover: { x: -120, y: -20, z: 50, rotate: -8 },
             },
             {
               src: "/assets/Frame2.webp",
@@ -109,19 +110,19 @@ export default function AnimatedHero() {
             {
               src: "/assets/Frame3.webp",
               base: { rotate: 4, x: 5, y: 5, z: 0 },
-              hover: { x: 150, y: 30, z: 60, rotate: 10 },
+              hover: { x: 120, y: 20, z: 50, rotate: 8 },
             },
           ].map((frame, i) => (
             <motion.img
               key={i}
               src={frame.src}
               alt={`frame-${i + 1}`}
-              className="absolute object-cover rounded-lg border-4 border-white shadow-2xl w-full h-full will-change-transform"
+              className="absolute object-cover rounded-lg shadow-2xl w-full h-full will-change-transform border-8 border-white"
               animate={{
                 rotate: hovered ? frame.hover.rotate : frame.base.rotate,
                 x: hovered ? frame.hover.x : frame.base.x,
                 y: hovered ? frame.hover.y : frame.base.y,
-                scale: hovered ? 1.08 : 1,
+                scale: hovered ? 1.05 : 1,
                 zIndex: 30 - i,
               }}
               transition={{
@@ -132,18 +133,6 @@ export default function AnimatedHero() {
             />
           ))}
         </motion.div>
-      </motion.div>
-
-      {/* SCROLL HINT */}
-      <motion.div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-gray-200 flex flex-col items-center"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-      >
-        <div className="border border-gray-200 w-5 h-8 rounded-full flex items-start justify-center p-1">
-          <div className="w-1 h-2 bg-gray-200 rounded-full" />
-        </div>
-        <p className="text-[10px] mt-1 tracking-widest">SCROLL</p>
       </motion.div>
     </section>
   );

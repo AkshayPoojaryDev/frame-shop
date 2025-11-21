@@ -1,8 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Award, Eye, Truck, ArrowRight } from "lucide-react";
 import FrameCard from "../components/FrameCard";
 import Layout from "../components/layouts/Layout";
 import AnimatedHero from "../components/AnimatedHero";
+
+import CategoryList from "../components/CategoryList";
 
 export default function Home() {
   const frames = [
@@ -11,36 +14,75 @@ export default function Home() {
     { id: "f3", title: "Modern Black", price: 22, preview: "/assets/Frame3.webp" },
   ];
 
+  const features = [
+    { icon: Award, title: "Premium Quality", desc: "Hand-selected materials for lasting beauty." },
+    { icon: Eye, title: "Live Preview", desc: "Visualize your art in our frames instantly." },
+    { icon: Truck, title: "Fast Shipping", desc: "Secure packaging and rapid delivery worldwide." },
+  ];
+
+
+
   return (
     <Layout>
       <AnimatedHero />
 
-      <section className="max-w-6xl mx-auto py-16 px-6">
-        <h2 className="text-3xl font-semibold text-center mb-10">Popular Frames</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {frames.map((f) => (
-            <FrameCard key={f.id} frame={f} /> 
+      {/* Categories (Eurus Style) */}
+      <CategoryList />
+
+      {/* Popular Frames */}
+      <section className="max-w-7xl mx-auto pb-24 px-6">
+        <div className="flex justify-between items-end mb-12">
+          <div>
+            <h2 className="text-4xl font-serif font-bold text-gray-900">Popular Collections</h2>
+            <p className="text-gray-500 mt-2">Discover our most loved styles.</p>
+          </div>
+          <a href="/frames" className="hidden md:flex items-center gap-2 text-indigo-600 font-medium hover:gap-3 transition-all">
+            View All <ArrowRight size={20} />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {frames.map((f, i) => (
+            <motion.div
+              key={f.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+            >
+              <FrameCard frame={f} />
+            </motion.div>
           ))}
+        </div>
+
+        <div className="mt-12 text-center md:hidden">
+          <a href="/frames" className="inline-flex items-center gap-2 text-indigo-600 font-medium">
+            View All <ArrowRight size={20} />
+          </a>
         </div>
       </section>
 
-      <section className="bg-gray-50 py-16 px-6 text-center">
-        <h2 className="text-3xl font-semibold mb-6">Why Choose PixelFrames?</h2>
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          <div>
-            <img src="/icons/high-quality.svg" className="mx-auto mb-4 w-12" />
-            <h3 className="font-semibold mb-2">Premium Quality</h3>
-            <p className="text-gray-600 text-sm">Durable materials and sharp print finish.</p>
-          </div>
-          <div>
-            <img src="/icons/preview.svg" className="mx-auto mb-4 w-12" />
-            <h3 className="font-semibold mb-2">Live Preview</h3>
-            <p className="text-gray-600 text-sm">See your uploaded photo inside the frame instantly.</p>
-          </div>
-          <div>
-            <img src="/icons/shipping.svg" className="mx-auto mb-4 w-12" />
-            <h3 className="font-semibold mb-2">Fast Shipping</h3>
-            <p className="text-gray-600 text-sm">Delivered securely within days worldwide.</p>
+      {/* Features Section */}
+      <section className="bg-gray-900 text-white py-24 px-6">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-serif font-bold mb-16">Why Choose PixelFrames?</h2>
+          <div className="grid md:grid-cols-3 gap-12">
+            {features.map((feature, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.2 }}
+                className="flex flex-col items-center"
+              >
+                <div className="bg-gray-800 p-4 rounded-full mb-6 text-indigo-400">
+                  <feature.icon size={32} />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
+                <p className="text-gray-400 leading-relaxed max-w-xs">{feature.desc}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
